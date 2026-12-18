@@ -1,0 +1,20 @@
+{
+  "course": "CPS3440 Design and Analysis of Algorithms (WKU, 2026 Fall)",
+  "preview_dir": "F:/工作台/COURSE-3440/preview",
+  "lessons": [
+    {"no": "L01", "file": "preview-L01-introduction.html", "key": "cps3440_L01_preview", "title": "算法导论与插入排序", "en": "Introduction to Algorithms & Insertion Sort", "pptx": "01-Introduction-1.pptx", "clrs": "1 & 2", "done": true},
+    {"no": "L02", "file": "preview-L02-growth-mergesort.html", "key": "cps3440_L02_preview", "title": "增长函数与归并排序", "en": "Growth Functions & Merge Sort", "pptx": "01-GrowthFunctions.pptx + 01-MergeSort-1.pptx", "clrs": "2 & 3", "done": true},
+    {"no": "L03", "file": "preview-L03-recursion-divideconquer.html", "key": "cps3440_L03_preview", "title": "递归与分治", "en": "Recursion & Divide and Conquer", "pptx": "02_1-Recursion-1.pptx + 02_2-DivideConquer-1.pptx", "clrs": "4", "done": true},
+    {"no": "L04", "file": "preview-L04-quicksort.html", "key": "cps3440_L04_preview", "title": "随机化算法与快速排序", "en": "Randomized Algorithms & Quick Sort", "pptx": "04-Quicksort.pptx", "clrs": "5 & 7", "done": true},
+    {"no": "L05", "file": "preview-L05-heapsort.html", "key": "cps3440_L05_preview", "title": "堆排序", "en": "Heap Sort", "pptx": "05-Heapsort.pptx", "clrs": "6", "done": true},
+    {"no": "L06", "file": "preview-L06-sorting.html", "key": "cps3440_L06_preview", "title": "排序算法总览", "en": "Sorting Algorithms", "pptx": "06-SortingAlgs.pptx", "clrs": "8", "done": true},
+    {"no": "L07", "file": "preview-L07-rbtree.html", "key": "cps3440_L07_preview", "title": "平衡搜索树与红黑树", "en": "Balanced Search Trees & Red-Black Trees", "pptx": "7-RBSTrees.pptx", "clrs": "12 回顾 & 13", "done": true},
+    {"no": "L08", "file": "preview-L08-dp.html", "key": "cps3440_L08_preview", "title": "动态规划", "en": "Dynamic Programming", "pptx": "8_DynamicProgramming.pptx + 5 份专题 PDF", "clrs": "14", "done": true},
+    {"no": "L09", "file": "preview-L09-greedy.html", "key": "cps3440_L09_preview", "title": "贪心算法", "en": "Greedy Algorithms", "pptx": "9-GreedyAlg.pptx", "clrs": "15", "done": true},
+    {"no": "L10", "file": "preview-L10-graphs.html", "key": "cps3440_L10_preview", "title": "基础图算法", "en": "Elementary Graph Algorithms", "pptx": "10-ElementaryGAlgs.pptx", "clrs": "20", "done": true},
+    {"no": "L11", "file": "preview-L11-mst.html", "key": "cps3440_L11_preview", "title": "最小生成树", "en": "Minimum Spanning Trees", "pptx": "11-MinimumSpanningTrees.pptx", "clrs": "19 & 21", "done": true},
+    {"no": "L12", "file": "preview-L12-sssp.html", "key": "cps3440_L12_preview", "title": "单源最短路", "en": "Single-Source Shortest Paths", "pptx": "12-singlesourceshorestpath.pptx", "clrs": "22", "done": true},
+    {"no": "L13", "file": "preview-L13-apsp.html", "key": "cps3440_L13_preview", "title": "全对最短路", "en": "All-Pairs Shortest Paths", "pptx": "13-AllPairsShortestpaths.pptx", "clrs": "23", "done": true},
+    {"no": "L14", "file": "preview-L14-string.html", "key": "cps3440_L14_preview", "title": "字符串匹配", "en": "String Matching", "pptx": "14-StringMatching.pptx + 2 份 KMP/LPS PDF", "clrs": "32", "done": true}
+  ]
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPS3440 完整学习 · {{LESSON_NO}} {{TITLE_ZH}}</title>
+<style>
+/* ==== 把 assets/preview.css 的内容整段粘到这里（必须原样，不要改颜色/尺寸） ==== */
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="top"><div class="toprow">
+  <div class="brand"><span class="chip">CPS3440</span><span class="chip">{{LESSON_NO}} 完整学习</span><b>{{TITLE_ZH}}</b></div>
+  <div class="prog">
+    <div class="stat"><b id="pct">0%</b><span id="cnt">0/{{TOTAL}} 节</span></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="meta"><span id="lastStudy">尚未开始</span><button id="reset">清空进度</button></div>
+  </div>
+</div></div>
+
+<div class="wrap">
+<div class="hero">
+  <h1>{{LESSON_NO}} · {{TITLE_ZH}}<br><span style="font-size:15px;color:var(--muted);font-weight:500">{{TITLE_EN}} — 中英双语完整学习</span></h1>
+  <div class="sub">课件 {{PPTX_NAME}}（{{SLIDE_COUNT}} 页）· 教材 CLRS 4e {{CLRS_CH}} · {{PART_COUNT}}部分共约 2 小时</div>
+  <div class="note"><b>三遍学习法：</b>PART 1 预习（对照 slides 建框架）→ PART 2 精讲（我像老师一样带你推导每个证明）→ PART 3 课后（CLRS 原题实战）。完成前两部分，你听课时就是<b>第三遍</b>。所有关键概念都是<b>英文原文 + 中文讲解</b>，英文句子尽量背下来，上课/考试直接用。</div>
+  <span class="label" style="margin-top:14px">学完你能（Learning outcomes）</span>
+  <ul class="goals">
+{{GOALS}}
+  </ul>
+  <div class="quicknav" style="margin-top:14px">
+{{QUICKNAV}}
+  </div>
+</div>
+
+{{BODY}}
+
+<div id="doneBanner" hidden>{{DONE_BANNER}}</div>
+
+<div class="others">
+{{OTHERS}}
+</div>
+</div>
+<script>
+(function(){
+var KEY='{{STORAGE_KEY}}';
+var state;try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){state={}}
+state.done=state.done||{};
+var secs=Array.prototype.slice.call(document.querySelectorAll('.sec'));
+function save(){state.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function render(){
+  var n=0;
+  secs.forEach(function(s){var c=!!state.done[s.id];s.classList.toggle('done',c);s.querySelector('.tick input').checked=c;if(c)n++;});
+  secs.forEach(function(s){s.classList.remove('next')});
+  for(var i=0;i<secs.length;i++){if(!state.done[secs[i].id]){secs[i].classList.add('next');break}}
+  var total=secs.length,pct=Math.round(n/total*100);
+  document.getElementById('fill').style.width=pct+'%';
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('cnt').textContent=n+'/'+total+' 节';
+  document.getElementById('doneBanner').hidden=pct<100;
+  document.getElementById('lastStudy').textContent=state.last?('上次学习：'+new Date(state.last).toLocaleString('zh-CN',{hour12:false})):'尚未开始';
+}
+secs.forEach(function(s){s.querySelector('.tick input').addEventListener('change',function(e){if(e.target.checked){state.done[s.id]=true}else{delete state.done[s.id]}save();render();})});
+document.getElementById('reset').addEventListener('click',function(){if(confirm('确定清空本页全部学习进度吗？')){state={done:{}};try{localStorage.removeItem(KEY)}catch(e){}save();render();}});
+render();
+})();
+</script>
+</body>
+</html>
